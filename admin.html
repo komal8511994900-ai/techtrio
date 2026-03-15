@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="style.css">
+
+<script>
+
+function loadComplaints(){
+
+let complaints=JSON.parse(localStorage.getItem("complaints"))||[]
+
+let table=""
+
+for(let i=0;i<complaints.length;i++){
+
+table+=`
+<tr>
+<td>${complaints[i].name}</td>
+<td>${complaints[i].roll}</td>
+<td>${complaints[i].category}</td>
+<td>${complaints[i].location}</td>
+<td>${complaints[i].description}</td>
+<td>${complaints[i].status}</td>
+<td>
+<button onclick="resolve(${i})">Resolve</button>
+</td>
+</tr>
+`
+
+}
+
+document.getElementById("data").innerHTML=table
+
+}
+
+function resolve(index){
+
+let complaints=JSON.parse(localStorage.getItem("complaints"))
+
+complaints[index].status="Resolved"
+
+localStorage.setItem("complaints",JSON.stringify(complaints))
+
+loadComplaints()
+
+}
+
+</script>
+
+</head>
+
+<body onload="loadComplaints()">
+
+<h2 style="text-align:center">Admin Dashboard</h2>
+
+<table>
+
+<tr>
+<th>Name</th>
+<th>Roll</th>
+<th>Category</th>
+<th>Location</th>
+<th>Description</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+<tbody id="data"></tbody>
+
+</table>
+
+</body>
+
+</html>

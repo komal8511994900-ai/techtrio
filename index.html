@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Smart Campus Help Desk</title>
+<link rel="stylesheet" href="style.css">
+
+<script>
+
+function submitComplaint(){
+
+let name=document.getElementById("name").value
+let roll=document.getElementById("roll").value
+let category=document.getElementById("category").value
+let location=document.getElementById("location").value
+let description=document.getElementById("description").value
+
+let complaint={
+name:name,
+roll:roll,
+category:category,
+location:location,
+description:description,
+status:"Pending"
+}
+
+let complaints=JSON.parse(localStorage.getItem("complaints"))||[]
+
+complaints.push(complaint)
+
+localStorage.setItem("complaints",JSON.stringify(complaints))
+
+alert("Complaint Submitted Successfully")
+
+document.getElementById("form").reset()
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Campus Help Desk</h2>
+
+<form id="form" onsubmit="submitComplaint();return false">
+
+<label>Student Name</label>
+<input type="text" id="name" required>
+
+<label>Roll Number</label>
+<input type="text" id="roll">
+
+<label>Complaint Category</label>
+
+<select id="category">
+<option>Electricity</option>
+<option>Internet</option>
+<option>Water</option>
+<option>Classroom</option>
+<option>Laboratory</option>
+</select>
+
+<label>Location</label>
+<input type="text" id="location">
+
+<label>Description</label>
+<textarea id="description"></textarea>
+
+<button type="submit">Submit Complaint</button>
+
+</form>
+
+</div>
+
+<a href="admin.html">
+<button class="adminBtn">Open Admin Dashboard</button>
+</a>
+
+</body>
+</html>
